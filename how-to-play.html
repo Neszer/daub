@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to play · Daub</title><meta name="description" content="How to play Daub, the daily paint-mixing puzzle.">
+<link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#f5f3f2" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#18161b" media="(prefers-color-scheme: dark)">
+<style>
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/instrument-serif-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/instrument-serif-latin-400-italic.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/dm-sans-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--wall:#f5f3f2;--panel:#fff;--ink:#231f28;--muted:#6f6976;--line:#e0dce3;--wood:#dcb88c;--wood2:#c79d6c;
+  --display:"Instrument Serif",Georgia,serif;--body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root{--wall:#18161b;--panel:#25222a;--ink:#f5f2f7;--muted:#aba5b3;--line:#3a3541;--wood:#6d5036;--wood2:#553c27;color-scheme:dark}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--wall);color:var(--ink);font:400 16px/1.6 var(--body)}
+main{max-width:600px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) 20px calc(48px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font:italic 400 44px/1 var(--display);color:var(--ink);text-decoration:none}
+.play{border-radius:99px;background:var(--ink);color:var(--wall);padding:10px 18px;font-weight:500;text-decoration:none;font-size:15px}
+h1{font:400 46px/1.05 var(--display);margin:34px 0 8px;text-wrap:balance}
+h2{font:400 28px/1.15 var(--display);margin:30px 0 6px}
+p,li{color:var(--ink)}p{margin:0 0 14px}ul,ol{padding-left:22px;margin:0 0 14px}li{margin:0 0 8px}
+.lede{font-size:18px;color:var(--muted)}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:10px 22px 14px 18px;padding:14px 16px;font-size:15px;color:var(--muted)}
+.paints{display:flex;gap:10px;margin:18px 0}
+.paints i{width:30px;height:30px;border-radius:55% 45% 52% 48%/48% 56% 44% 52%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.6),transparent 38%),var(--c);box-shadow:inset 0 -4px 6px rgba(0,0,0,.25),inset 0 0 0 1px rgba(0,0,0,.18)}
+a{color:inherit;text-underline-offset:3px}
+footer{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center;margin-top:42px;padding-top:18px;border-top:1px dashed var(--line);font-size:13px}
+footer a{color:var(--muted)}footer a[aria-current]{color:var(--ink);font-weight:700}
+</style></head>
+<body><main>
+<div class="top"><a class="logo" href="./">Daub</a><a class="play" href="./">Play today's colour</a></div>
+
+<h1>How to play</h1>
+<p class="lede">Every day there is one target colour. Your job is to mix it from five paints, by eye.</p>
+<div class="paints" aria-hidden="true"><i style="--c:rgb(224,48,44)"></i><i style="--c:rgb(250,205,40)"></i><i style="--c:rgb(30,82,200)"></i><i style="--c:rgb(248,246,240)"></i><i style="--c:rgb(28,28,32)"></i></div>
+<h2>The basics</h2>
+<ol>
+<li>The brushed patch on the palette is today's target. It was mixed from a set number of drops of red, yellow, blue, white and black.</li>
+<li>Tap a paint to add a drop to your puddle, and tap minus under it to take one back. Scrape clears the lot.</li>
+<li>When every drop is used, tap <b>Check mix</b>. You get four checks.</li>
+<li>Each check gives a match score and ticks every paint you have exactly right.</li>
+</ol>
+<h2>Scores and stars</h2>
+<ul>
+<li><b>100%</b>: the exact recipe. Three stars.</li>
+<li><b>93% or more</b>: a drop away. Two stars.</li>
+<li><b>86% or more</b>: close. One star.</li>
+<li><b>75% or more</b>: getting warmer.</li>
+</ul>
+<p>Any star keeps your streak going.</p>
+<h2>Difficulty through the week</h2>
+<ul>
+<li><b>Easy</b>, Monday and Tuesday: 6 drops.</li>
+<li><b>Classic</b>, Wednesday to Friday: 8 drops.</li>
+<li><b>Big mix</b>, Saturday and Sunday: 10 drops.</li>
+</ul>
+<h2>Guide arrows</h2>
+<p>If you are colour-blind, on a dim screen or just stuck, turn on guide arrows under the Check button. After each check, every paint shows whether the target needs more or less of it. Results played with arrows are marked "guided" when shared.</p>
+<h2>More ways to play</h2>
+<ul>
+<li><b>Practice</b>: unlimited random colours that don't affect your streak.</li>
+<li><b>Challenge a friend</b>: mix any colour, name it, and send the link. Your friend gets four checks to match it.</li>
+<li><b>Swatch book</b>: every daily colour you finish is saved, and each month becomes a palette you can share.</li>
+</ul>
+<p>A new colour arrives at midnight, your local time.</p>
+
+<footer><a href="./">Play</a><a href="how-to-play.html" aria-current="page">How to play</a><a href="about.html">About</a><a href="privacy.html">Privacy</a></footer>
+</main></body></html>
